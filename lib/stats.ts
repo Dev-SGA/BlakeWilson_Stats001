@@ -357,18 +357,18 @@ export type ProgressPoint = {
   label: string;
   shortLabel: string;
   logo: string;
-  quantity: number;
+  volume: number;
   /** Success rate in percent (0-100). */
-  quality?: number;
-  qualityDetail?: string;
+  rate?: number;
+  rateDetail?: string;
 };
 
 export type ProgressMetric = {
   id: string;
   title: string;
   phase: "build-up" | "defensive";
-  quantityLabel: string;
-  qualityLabel?: string;
+  volumeLabel: string;
+  rateLabel?: string;
   points: ProgressPoint[];
 };
 
@@ -384,21 +384,21 @@ export function progressMetrics(matches: MatchStats[]): ProgressMetric[] {
   const playMetric = (
     id: string,
     title: string,
-    quantityLabel: string,
+    volumeLabel: string,
     pick: (match: MatchStats) => PlayBreakdown & { total: number },
   ): ProgressMetric => ({
     id,
     title,
     phase: "build-up",
-    quantityLabel,
-    qualityLabel: "Progressive",
+    volumeLabel,
+    rateLabel: "Progressive",
     points: matches.map((match) => {
       const play = pick(match);
       return {
         ...base(match),
-        quantity: play.total,
-        quality: share(play.progressivePlays, play.total),
-        qualityDetail: `${play.progressivePlays} of ${play.total} progressive`,
+        volume: play.total,
+        rate: share(play.progressivePlays, play.total),
+        rateDetail: `${play.progressivePlays} of ${play.total} progressive`,
       };
     }),
   });
@@ -412,8 +412,8 @@ export function progressMetrics(matches: MatchStats[]): ProgressMetric[] {
       id: "possessions",
       title: "Possessions",
       phase: "build-up",
-      quantityLabel: "Possessions",
-      points: matches.map((match) => ({ ...base(match), quantity: match.possessions.total })),
+      volumeLabel: "Possessions",
+      points: matches.map((match) => ({ ...base(match), volume: match.possessions.total })),
     },
     playMetric("offensive-1v1", "Offensive 1v1", "Duels", (match) => match.offensive1v1),
     playMetric("facing-1v1", "Facing 1v1", "Plays", (match) => match.facing1v1),
@@ -428,13 +428,13 @@ export function progressMetrics(matches: MatchStats[]): ProgressMetric[] {
       id: "defensive-1v1",
       title: "Defensive 1v1",
       phase: "defensive",
-      quantityLabel: "Duels",
-      qualityLabel: "Won",
+      volumeLabel: "Duels",
+      rateLabel: "Won",
       points: matches.map((match) => ({
         ...base(match),
-        quantity: match.defensive1v1.total,
-        quality: share(match.defensive1v1.won, match.defensive1v1.total),
-        qualityDetail: `${match.defensive1v1.won} of ${match.defensive1v1.total} won`,
+        volume: match.defensive1v1.total,
+        rate: share(match.defensive1v1.won, match.defensive1v1.total),
+        rateDetail: `${match.defensive1v1.won} of ${match.defensive1v1.total} won`,
       })),
     },
   ];
