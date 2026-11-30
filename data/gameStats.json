@@ -261,6 +261,44 @@
         "neutral": 1,
         "videoLink": ""
       },
+      "videos": [
+        {
+          "label": "Get Away from Opposition Progressive",
+          "url": "https://drive.google.com/file/d/1VIYf2NKbZ7LvxoY_8QP8ITE6erAUGovb/view?usp=drive_link"
+        },
+        {
+          "label": "Get Away from Opposition Neutral",
+          "url": "https://drive.google.com/file/d/1exM7jOBJyyQRHV9eAwKgAj4_KvxKKE7f/view?usp=drive_link"
+        },
+        {
+          "label": "Get Away from Opposition Lost",
+          "url": "https://drive.google.com/file/d/1VEfjq-hqPZmqlSVY1PrPSqS0fXUZ2p3U/view?usp=drive_link"
+        },
+        {
+          "label": "Dribble Opponent Progressive",
+          "url": "https://drive.google.com/file/d/1enYSAZInUvZ5R_vRBzb1W4Y1PSfeQaSS/view?usp=drive_link"
+        },
+        {
+          "label": "Dribble Opponent Lost",
+          "url": "https://drive.google.com/file/d/1cLdRrfJ2AqMaPS4nHzH9bhiiLAWq0lfN/view?usp=drive_link"
+        },
+        {
+          "label": "Defensive 1v1 Won",
+          "url": "https://drive.google.com/file/d/1wq5jn_Dc_yx-r-Vbxl61ALdCuLyr5JQV/view?usp=drive_link"
+        },
+        {
+          "label": "Defensive 1v1 Neutral",
+          "url": "https://drive.google.com/file/d/1xAu3GI08CW7lsy4OlJ1JKKcq5o6LJrMc/view?usp=drive_link"
+        },
+        {
+          "label": "Defensive 1v1 Lost",
+          "url": "https://drive.google.com/file/d/1Wg4Acd4IIJK2TDzMQgSzGvuNJ3NTQ0ka/view?usp=drive_link"
+        },
+        {
+          "label": "Back 1v1",
+          "url": "https://drive.google.com/file/d/195QOnzvNBzBruJ28-hVPgCNW25Y-nXRU/view?usp=drive_link"
+        }
+      ],
       "facing1v1": {
         "total": 27,
         "progressivePlays": 13,
