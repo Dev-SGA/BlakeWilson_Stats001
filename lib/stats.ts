@@ -75,6 +75,8 @@ export type MatchStats = {
   games?: number;
   /** Minutes played, when shorter than a full match. */
   minutes?: number;
+  /** Tournament or event the match belongs to. */
+  event?: string;
   /** Numbers projected to a full match. */
   projected?: boolean;
   /** Season numbers divided by the games played. */
@@ -361,6 +363,8 @@ export type ProgressPoint = {
   /** Success rate in percent (0-100). */
   rate?: number;
   rateDetail?: string;
+  minutes?: number;
+  event?: string;
 };
 
 export type ProgressMetric = {
@@ -379,6 +383,8 @@ export function progressMetrics(matches: MatchStats[]): ProgressMetric[] {
     label: match.label,
     shortLabel: match.shortLabel,
     logo: match.logo,
+    minutes: match.minutes,
+    event: match.event,
   });
   const share = (good: number, total: number) => (total > 0 ? (good / total) * 100 : 0);
   const playMetric = (

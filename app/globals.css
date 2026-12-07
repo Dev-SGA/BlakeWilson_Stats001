@@ -3182,3 +3182,113 @@ body::before {
     padding: 8px;
   }
 }
+
+/* ---------- Progress: scrollable charts + collapsible cards ---------- */
+
+.prog-card__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prog-card__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.prog-card__toggle:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--sga-white) 6%, transparent);
+}
+
+.prog-card__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.prog-card__chevron {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sga-white) 8%, transparent);
+}
+
+.prog-card__chevron::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.prog-card.is-open .prog-card__chevron::before {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.prog-chart__inner {
+  position: relative;
+}
+
+.prog-chart--scroll {
+  overflow-x: auto;
+  padding-top: 4px;
+}
+
+.prog-chart::-webkit-scrollbar {
+  height: 8px;
+}
+
+.prog-chart::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--sga-white) 5%, transparent);
+  border-radius: 999px;
+  margin-inline: 6px;
+}
+
+.prog-chart::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--sga-blue) 65%, transparent), color-mix(in srgb, var(--accent) 65%, transparent));
+  border-radius: 999px;
+}
+
+.prog-chart::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, var(--sga-blue), var(--accent));
+}
+
+.prog-chart::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.prog-minutes {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.prog-event {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}

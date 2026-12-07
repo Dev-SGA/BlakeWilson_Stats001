@@ -11,8 +11,10 @@ const PHASE_LABEL = { "build-up": "Build-Up", defensive: "Defensive Phase" } as 
 const NICE_STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200, 250, 500, 1000];
 const INK = "#04141f";
 
-const W = 470;
-const H = 268;
+/** Base chart width; grows when there are too many matches to fit comfortably. */
+const BASE_W = 900;
+const COL_MIN = 52;
+const H = 330;
 const TICKS = 4;
 
 /** Axis maximum with TICKS evenly spaced "round" gridlines. */
@@ -94,6 +96,7 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
   const count = points.length;
   const hasRate = metric.rateLabel != null;
   const emphasized: Focus = hasRate ? focus : "volume";
+  const W = Math.max(BASE_W, count * COL_MIN + 90);
 
   const margin = { top: 24, right: hasRate ? 42 : 12, bottom: 56, left: 36 };
   const innerW = W - margin.left - margin.right;
@@ -102,10 +105,10 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
   const padX = count > 1 ? Math.min(22, innerW / (count * 2)) : 0;
   const colW = count > 1 ? (innerW - 2 * padX) / (count - 1) : innerW;
 
-  const { top: quantityTop, step } = niceScale(Math.max(...points.map((point) => point.volume)));
+  const { top: volumeTop, step } = niceScale(Math.max(...points.map((point) => point.volume)));
   const xAt = (index: number) =>
     count === 1 ? margin.left + innerW / 2 : margin.left + padX + (index * (innerW - 2 * padX)) / (count - 1);
-  const yVolume = (value: number) => margin.top + innerH * (1 - value / quantityTop);
+  const yVolume = (value: number) => margin.top + innerH * (1 - value / volumeTop);
   const yRate = (value: number) => margin.top + innerH * (1 - value / 100);
 
   const series = [
@@ -143,11 +146,20 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
     return best;
   })();
 
+  const eventSpans = points.reduce<{ event: string; from: number; to: number }[]>((spans, point, index) => {
+    if (!point.event) return spans;
+    const last = spans[spans.length - 1];
+    if (last && last.event === point.event && last.to === index - 1) last.to = index;
+    else spans.push({ event: point.event, from: index, to: index });
+    return spans;
+  }, []);
+
   const hovered = hover != null ? points[hover] : null;
   const tipFlip = hover != null && xAt(hover) > W * 0.55;
 
   return (
-    <div className="prog-chart">
+    <div className={`prog-chart${W > BASE_W ? " prog-chart--scroll" : ""}`}>
+      <div className="prog-chart__inner" style={W > BASE_W ? { minWidth: W } : undefined}>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="prog-chart__svg"
@@ -163,11 +175,29 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
               <stop offset="100%" stopColor={COLORS[s.key]} stopOpacity={0} />
             </linearGradient>
           ))}
+          <linearGradient id={`${uid}-event`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#e0a82e" stopOpacity={0.1} />
+            <stop offset="100%" stopColor="#e0a82e" stopOpacity={0.02} />
+          </linearGradient>
           <linearGradient id={`${uid}-band`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#ffffff" stopOpacity={0} />
             <stop offset="100%" stopColor="#ffffff" stopOpacity={0.07} />
           </linearGradient>
         </defs>
+
+        {eventSpans.map((span) => {
+          const x1 = Math.max(margin.left, xAt(span.from) - colW / 2);
+          const x2 = Math.min(W - margin.right, xAt(span.to) + colW / 2);
+          return (
+            <g key={`${span.event}-${span.from}`} pointerEvents="none">
+              <rect x={x1} y={margin.top - 14} width={x2 - x1} height={innerH + 14 + 58} rx={10} fill={`url(#${uid}-event)`} />
+              <rect x={x1} y={margin.top - 14} width={x2 - x1} height={1.5} fill="#e0a82e" opacity={0.55} />
+              <text x={(x1 + x2) / 2} y={margin.top - 3} textAnchor="middle" className="prog-event" fill="#e0a82e">
+                {span.event}
+              </text>
+            </g>
+          );
+        })}
 
         {hover != null ? (
           <rect
@@ -345,6 +375,18 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
                   opacity={hover == null || active ? 1 : 0.5}
                 />
               ) : null}
+              {point.minutes != null && point.minutes < 90 ? (
+                <text
+                  x={cx + 15}
+                  y={baseY + 15}
+                  textAnchor="middle"
+                  className="prog-minutes"
+                  fill="#e0a82e"
+                  opacity={hover == null || active ? 1 : 0.5}
+                >
+                  *
+                </text>
+              ) : null}
               <rect
                 data-hit=""
                 x={cx - colW / 2}
@@ -377,6 +419,7 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
               <p className="prog-tip__title">{hovered.label}</p>
               <p className="prog-tip__sub">
                 Match {hover + 1} of {count}
+                {hovered.minutes != null && hovered.minutes < 90 ? ` · played ${hovered.minutes}'` : ""}
               </p>
             </div>
           </div>
@@ -401,6 +444,7 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
           </p>
         </div>
       ) : null}
+      </div>
     </div>
   );
 }
@@ -409,10 +453,14 @@ function MetricCard({
   metric,
   focus,
   onFocus,
+  expanded,
+  onToggle,
 }: {
   metric: ProgressMetric;
   focus: Focus;
   onFocus: (focus: Focus) => void;
+  expanded: boolean;
+  onToggle: () => void;
 }) {
   const hasRate = metric.rateLabel != null;
   const emphasized: Focus = hasRate ? focus : "volume";
@@ -431,7 +479,7 @@ function MetricCard({
       : { value: last.volume - previous.volume, unit: "", tone: "neutral" as const }
     : null;
   return (
-    <article className={`prog-card prog-card--${metric.phase}`}>
+    <article className={`prog-card prog-card--${metric.phase}${expanded ? " is-open" : ""}`}>
       <header className="prog-card__head">
         <div>
           <p className="prog-card__phase">{PHASE_LABEL[metric.phase]}</p>
@@ -471,31 +519,47 @@ function MetricCard({
         </div>
       </dl>
 
-      {hasRate ? (
-        <div className="prog-legend" role="group" aria-label={`${metric.title} highlight`}>
-          {(["volume", "rate"] as const).map((key) => (
-            <button
-              key={key}
-              type="button"
-              className={`prog-legend__item${emphasized === key ? " is-active" : ""}`}
-              aria-pressed={emphasized === key}
-              onClick={() => onFocus(key)}
-            >
-              <span className={`prog-legend__swatch prog-legend__swatch--${key}`} />
-              {key === "volume" ? metric.volumeLabel : `${metric.rateLabel} %`}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <div className="prog-legend">
-          <span className="prog-legend__item is-active is-static">
-            <span className="prog-legend__swatch prog-legend__swatch--volume" />
-            {metric.volumeLabel}
-          </span>
-        </div>
-      )}
+      <div className="prog-card__bar">
+        {hasRate ? (
+          <div className="prog-legend" role="group" aria-label={`${metric.title} highlight`}>
+            {(["volume", "rate"] as const).map((key) => (
+              <button
+                key={key}
+                type="button"
+                className={`prog-legend__item${emphasized === key ? " is-active" : ""}`}
+                aria-pressed={emphasized === key}
+                onClick={() => onFocus(key)}
+              >
+                <span className={`prog-legend__swatch prog-legend__swatch--${key}`} />
+                {key === "volume" ? metric.volumeLabel : `${metric.rateLabel} %`}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="prog-legend">
+            <span className="prog-legend__item is-active is-static">
+              <span className="prog-legend__swatch prog-legend__swatch--volume" />
+              {metric.volumeLabel}
+            </span>
+          </div>
+        )}
+        <button
+          type="button"
+          className="prog-card__toggle"
+          aria-expanded={expanded}
+          aria-controls={`prog-chart-${metric.id}`}
+          onClick={onToggle}
+        >
+          {expanded ? "Hide chart" : "Show chart"}
+          <span className="prog-card__chevron" aria-hidden="true" />
+        </button>
+      </div>
 
-      <TrendChart metric={metric} focus={focus} />
+      {expanded ? (
+        <div id={`prog-chart-${metric.id}`}>
+          <TrendChart metric={metric} focus={focus} />
+        </div>
+      ) : null}
     </article>
   );
 }
@@ -503,6 +567,15 @@ function MetricCard({
 export function ProgressView({ matches, initialFocus = "volume" }: { matches: MatchStats[]; initialFocus?: Focus }) {
   const [focus, setFocus] = useState<Focus>(initialFocus);
   const metrics = progressMetrics(matches);
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  const allOpen = metrics.length > 0 && metrics.every((metric) => expanded.has(metric.id));
+  const toggle = (id: string) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   return (
     <section className="progress" aria-label="Progress across matches">
@@ -528,18 +601,33 @@ export function ProgressView({ matches, initialFocus = "volume" }: { matches: Ma
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={() => setExpanded(allOpen ? new Set() : new Set(metrics.map((metric) => metric.id)))}
+          >
+            {allOpen ? "Collapse all" : "Expand all"}
+          </button>
         </div>
       </div>
 
       <div className="progress__grid">
         {metrics.map((metric) => (
-          <MetricCard key={metric.id} metric={metric} focus={focus} onFocus={setFocus} />
+          <MetricCard
+            key={metric.id}
+            metric={metric}
+            focus={focus}
+            onFocus={setFocus}
+            expanded={expanded.has(metric.id)}
+            onToggle={() => toggle(metric.id)}
+          />
         ))}
       </div>
 
       <p className="progress__note">
-        Volume is the raw count per match; rate is the success rate. The dotted line marks the average of the
-        highlighted series. Only metrics recorded in every match are shown.
+        Volume is the raw count per match; rate is the percentage split (success rate or share of the total).
+        The dotted line marks the average of the highlighted series. Only metrics recorded in every match are
+        shown. <span className="progress__note-star">*</span> played fewer than 90 minutes.
       </p>
     </section>
   );

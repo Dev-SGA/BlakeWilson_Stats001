@@ -590,7 +590,8 @@
         "firstHalf": [],
         "secondHalf": [],
         "videoLink": ""
-      }
+      },
+      "event": "Fest"
     },
     {
       "id": "toronto-fc",
@@ -652,7 +653,8 @@
         "firstHalf": [],
         "secondHalf": [],
         "videoLink": ""
-      }
+      },
+      "event": "Fest"
     }
   ]
 }
