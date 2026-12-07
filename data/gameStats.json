@@ -529,6 +529,130 @@
         "lateFrom": 15,
         "lateLabel": "Last 20'"
       }
+    },
+    {
+      "id": "los-angeles-fc",
+      "kind": "session",
+      "label": "vs Los Angeles FC",
+      "shortLabel": "Los Angeles FC",
+      "logo": "/clubs/los-angeles-fc.png",
+      "possessions": {
+        "total": 12,
+        "videoLink": ""
+      },
+      "offensive1v1": {
+        "total": 7,
+        "progressivePlays": 2,
+        "lostPlays": 2,
+        "neutralPlays": 3,
+        "videoLink": ""
+      },
+      "defensive1v1": {
+        "total": 6,
+        "won": 1,
+        "lost": 3,
+        "neutral": 2,
+        "videoLink": ""
+      },
+      "facing1v1": {
+        "total": 6,
+        "progressivePlays": 2,
+        "lostPlays": 2,
+        "neutralPlays": 2,
+        "classes": [
+          {
+            "id": "get-away",
+            "label": "Get Away from Opposition",
+            "total": 3,
+            "progressivePlays": 1,
+            "lostPlays": 0,
+            "neutralPlays": 2
+          },
+          {
+            "id": "dribble",
+            "label": "Dribble Opponent",
+            "total": 3,
+            "progressivePlays": 1,
+            "lostPlays": 2,
+            "neutralPlays": 0
+          }
+        ],
+        "videoLink": ""
+      },
+      "back1v1": {
+        "total": 1,
+        "progressivePlays": 0,
+        "lostPlays": 0,
+        "neutralPlays": 1,
+        "videoLink": ""
+      },
+      "heatmap": {
+        "firstHalf": [],
+        "secondHalf": [],
+        "videoLink": ""
+      }
+    },
+    {
+      "id": "toronto-fc",
+      "kind": "session",
+      "label": "vs Toronto FC Academy",
+      "shortLabel": "Toronto FC",
+      "logo": "/clubs/toronto-fc.png",
+      "possessions": {
+        "total": 18,
+        "videoLink": ""
+      },
+      "offensive1v1": {
+        "total": 18,
+        "progressivePlays": 11,
+        "lostPlays": 4,
+        "neutralPlays": 3,
+        "videoLink": ""
+      },
+      "defensive1v1": {
+        "total": 5,
+        "won": 2,
+        "lost": 1,
+        "neutral": 2,
+        "videoLink": ""
+      },
+      "facing1v1": {
+        "total": 12,
+        "progressivePlays": 7,
+        "lostPlays": 2,
+        "neutralPlays": 3,
+        "classes": [
+          {
+            "id": "get-away",
+            "label": "Get Away from Opposition",
+            "total": 5,
+            "progressivePlays": 1,
+            "lostPlays": 1,
+            "neutralPlays": 3
+          },
+          {
+            "id": "dribble",
+            "label": "Dribble Opponent",
+            "total": 7,
+            "progressivePlays": 6,
+            "lostPlays": 1,
+            "neutralPlays": 0
+          }
+        ],
+        "videoLink": ""
+      },
+      "back1v1": {
+        "total": 6,
+        "progressivePlays": 4,
+        "lostPlays": 2,
+        "neutralPlays": 0,
+        "videoLink": ""
+      },
+      "heatmap": {
+        "firstHalf": [],
+        "secondHalf": [],
+        "videoLink": ""
+      }
     }
   ]
 }

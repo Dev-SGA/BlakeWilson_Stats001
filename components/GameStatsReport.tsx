@@ -125,10 +125,12 @@ function buildTopics(match: MatchStats): Topic[] {
       content: (
         <div className="stats-stack">
           <StatsHeroSideboard summary={summary} games={games} videos={videos} />
-          <section className="stats-topic">
-            <h3 className="stats-topic__title">Heatmap</h3>
-            <HeatmapBoard heatmap={match.heatmap} />
-          </section>
+          {match.heatmap.firstHalf.length + match.heatmap.secondHalf.length > 0 ? (
+            <section className="stats-topic">
+              <h3 className="stats-topic__title">Heatmap</h3>
+              <HeatmapBoard heatmap={match.heatmap} />
+            </section>
+          ) : null}
         </div>
       ),
     },

@@ -393,7 +393,9 @@ function SummaryPage(props: StatsGamePdfSheetProps) {
               segments={duelSegments({ won: summary.defensiveWon, lost: summary.defensiveLost, neutral: summary.defensiveNeutral })}
             />
           </div>
-          <HeatmapCard heatmap={stats.heatmap} />
+          {stats.heatmap.firstHalf.length + stats.heatmap.secondHalf.length > 0 ? (
+            <HeatmapCard heatmap={stats.heatmap} />
+          ) : null}
         </div>
         <PdfFoot stats={stats} page={1} />
       </div>
