@@ -555,18 +555,18 @@
         "videoLink": ""
       },
       "facing1v1": {
-        "total": 6,
+        "total": 7,
         "progressivePlays": 2,
         "lostPlays": 2,
-        "neutralPlays": 2,
+        "neutralPlays": 3,
         "classes": [
           {
             "id": "get-away",
             "label": "Get Away from Opposition",
-            "total": 3,
+            "total": 4,
             "progressivePlays": 1,
             "lostPlays": 0,
-            "neutralPlays": 2
+            "neutralPlays": 3
           },
           {
             "id": "dribble",
@@ -580,10 +580,10 @@
         "videoLink": ""
       },
       "back1v1": {
-        "total": 1,
+        "total": 0,
         "progressivePlays": 0,
         "lostPlays": 0,
-        "neutralPlays": 1,
+        "neutralPlays": 0,
         "videoLink": ""
       },
       "heatmap": {
