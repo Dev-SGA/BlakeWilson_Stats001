@@ -2131,6 +2131,10 @@ body::before {
   gap: 12px;
 }
 
+.match-nav.match-nav--season {
+  justify-content: flex-end;
+}
+
 .match-nav__session {
   display: flex;
   align-items: center;

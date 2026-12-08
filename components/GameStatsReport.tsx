@@ -163,27 +163,28 @@ function buildTopics(match: MatchStats): Topic[] {
 
 export function GameStatsReport({ report }: GameStatsReportProps) {
   const { player, meta, matches } = report;
-  const [tab, setTab] = useState<"match" | "progress">("match");
+  const [tab, setTab] = useState<"match" | "season" | "progress">("match");
   const [seasonMode, setSeasonMode] = useState<SeasonMode>("total");
-  const options = useMemo(() => {
-    const season = seasonMatch(matches);
-    return [...matches, seasonMode === "perGame" ? perGameMatch(season) : { ...season, games: undefined }];
+  const season = useMemo(() => {
+    const base = seasonMatch(matches);
+    return seasonMode === "perGame" ? perGameMatch(base) : { ...base, games: undefined };
   }, [matches, seasonMode]);
   const initialMatchId = matches.find((match) => match.kind === "session")?.id ?? matches[0]?.id ?? "";
   const [matchId, setMatchId] = useState(initialMatchId);
-  const match = options.find((item) => item.id === matchId) ?? options[0];
+  const match = matches.find((item) => item.id === matchId) ?? matches[0];
   const [projected, setProjected] = useState(false);
   useEffect(() => setProjected(false), [match.id]);
   const displayMatch = match.minutes && projected ? projectedMatch(match) : match;
-  const exportStats: GameStats = useMemo(() => toGameStats(report, displayMatch), [report, displayMatch]);
-  const topics = useMemo(() => buildTopics(displayMatch), [displayMatch]);
+  const activeStats = tab === "season" ? season : displayMatch;
+  const exportStats: GameStats = useMemo(() => toGameStats(report, activeStats), [report, activeStats]);
+  const topics = useMemo(() => buildTopics(activeStats), [activeStats]);
 
   return (
     <VideoLinksProvider
-      initialOffensive1v1VideoLink={match.offensive1v1.videoLink}
-      initialDefensive1v1VideoLink={match.defensive1v1.videoLink}
-      initialFacing1v1VideoLink={match.facing1v1.videoLink}
-      initialBack1v1VideoLink={match.back1v1.videoLink}
+      initialOffensive1v1VideoLink={activeStats.offensive1v1.videoLink}
+      initialDefensive1v1VideoLink={activeStats.defensive1v1.videoLink}
+      initialFacing1v1VideoLink={activeStats.facing1v1.videoLink}
+      initialBack1v1VideoLink={activeStats.back1v1.videoLink}
     >
       <SgaCornerBrand />
 
@@ -194,11 +195,11 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
             <p className="report-header__eyebrow">{BRAND.legal}</p>
             <h1 className="report-header__title">{meta.title}</h1>
             <p className="report-header__meta">
-              {tab === "progress" ? null : match.logo ? (
+              {tab === "progress" ? null : activeStats.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={match.logo} alt="" className="club-logo club-logo--meta" />
+                <img src={activeStats.logo} alt="" className="club-logo club-logo--meta" />
               ) : null}
-              {tab === "progress" ? "Progress across matches" : match.label}
+              {tab === "progress" ? "Progress across matches" : tab === "season" ? "Season totals" : match.label}
             </p>
           </div>
         </header>
@@ -214,6 +215,7 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
                 {(
                   [
                     { id: "match", label: "Match" },
+                    { id: "season", label: "Season" },
                     { id: "progress", label: "Progress" },
                   ] as const
                 ).map((item) => (
@@ -231,11 +233,16 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
               </div>
               {tab === "progress" ? (
                 <ProgressView matches={matches} />
+              ) : tab === "season" ? (
+                <>
+                  <div className="match-nav match-nav--season">
+                    <SeasonModeToggle mode={seasonMode} onChange={setSeasonMode} />
+                  </div>
+                  <TopicsBoard topics={topics} minutes={undefined} projected={false} onProjectedChange={setProjected} heading="Season breakdown" />
+                </>
               ) : (
                 <>
-                  <MatchSwitcher matches={options} activeId={match.id} onChange={setMatchId}>
-                    {match.id === "season" ? <SeasonModeToggle mode={seasonMode} onChange={setSeasonMode} /> : null}
-                  </MatchSwitcher>
+                  <MatchSwitcher matches={matches} activeId={match.id} onChange={setMatchId} />
                   <TopicsBoard
                     topics={topics}
                     minutes={match.minutes}
