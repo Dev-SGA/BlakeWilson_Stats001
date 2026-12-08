@@ -156,15 +156,25 @@ function RateFigure({
   rate,
   tone,
   caption,
+  hint,
 }: {
   label: string;
   rate: number;
   tone: Tone;
   caption?: string;
+  hint?: string;
 }) {
   return (
     <div className={`stats-figure stats-figure--rate stats-figure--${tone}`}>
-      <span className="stats-figure__label">{label}</span>
+      <span className="stats-figure__label">
+        {label}
+        {hint ? (
+          <span className="info-tip" tabIndex={0} role="note" aria-label={hint}>
+            <span className="info-tip__icon" aria-hidden="true">i</span>
+            <span className="info-tip__bubble" role="tooltip">{hint}</span>
+          </span>
+        ) : null}
+      </span>
       <div className="stats-figure__rate">
         <RateRing value={rate} tone={tone} />
         <div className="stats-figure__rate-text">
@@ -324,6 +334,7 @@ function StatsPercentTopic({
   rateLabel,
   rateTone,
   rateCaption,
+  rateHint,
 }: {
   title: string;
   total: number;
@@ -334,13 +345,14 @@ function StatsPercentTopic({
   rateLabel: string;
   rateTone: Tone;
   rateCaption: string;
+  rateHint?: string;
 }) {
   return (
     <section className="stats-topic">
       <h3 className="stats-topic__title">{title}</h3>
       <div className="stats-topic__panel stats-topic__panel--duo">
         <StatsFigure label={totalLabel} value={total} unit={totalUnit} games={games} />
-        <RateFigure label={rateLabel} rate={rate} tone={rateTone} caption={rateCaption} />
+        <RateFigure label={rateLabel} rate={rate} tone={rateTone} caption={rateCaption} hint={rateHint} />
       </div>
     </section>
   );
@@ -365,7 +377,12 @@ export function StatsHeroSideboard({
         rate={summary.offensive1v1Share}
         rateLabel="Ended in offensive 1v1"
         rateTone="accent"
-        rateCaption={`${formatCount(summary.offensive1v1)} of ${formatCount(summary.possessions)} possessions`}
+        rateCaption={`${formatCount(summary.possessionsEndedIn1v1)} of ${formatCount(summary.possessions)} possessions`}
+        rateHint={
+          summary.possessionsEndedIn1v1 !== summary.offensive1v1
+            ? `A possession can include multiple 1v1 attempts — ${formatCount(summary.offensive1v1)} offensive 1v1s came from ${formatCount(summary.possessionsEndedIn1v1)} possessions.`
+            : undefined
+        }
       />
       <StatsPercentTopic
         title="Offensive 1v1"

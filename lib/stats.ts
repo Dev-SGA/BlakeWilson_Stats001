@@ -43,6 +43,8 @@ export type MatchStats = {
   possessions: {
     total: number;
     videoLink: string;
+    /** Possessions that ended in an offensive 1v1 attempt (a possession can include several 1v1s). */
+    endedIn1v1?: number;
   };
   offensive1v1: PlayBreakdown & {
     total: number;
@@ -121,6 +123,8 @@ export type MatchSummary = {
   offensive1v1: number;
   /** Share of possessions that were offensive 1v1 situations. */
   offensive1v1Share: number;
+  /** Possessions that ended in a 1v1 when tracked; falls back to the raw 1v1 count. */
+  possessionsEndedIn1v1: number;
   offensiveProgressiveShare: number;
   otherPossessions: number;
   offensiveProgressive: number;
@@ -190,8 +194,9 @@ export function matchSummary(match: MatchStats): MatchSummary {
   return {
     possessions,
     offensive1v1,
-    offensive1v1Share: rate(offensive1v1, possessions),
-    otherPossessions: Math.max(possessions - offensive1v1, 0),
+    offensive1v1Share: rate(match.possessions.endedIn1v1 ?? offensive1v1, possessions),
+    possessionsEndedIn1v1: match.possessions.endedIn1v1 ?? offensive1v1,
+    otherPossessions: Math.max(possessions - (match.possessions.endedIn1v1 ?? offensive1v1), 0),
     offensiveProgressiveShare: rate(match.offensive1v1.progressivePlays, offensive1v1),
     offensiveProgressive: match.offensive1v1.progressivePlays,
     offensiveLost: match.offensive1v1.lostPlays,

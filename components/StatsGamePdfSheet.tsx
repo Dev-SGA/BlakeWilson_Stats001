@@ -367,7 +367,7 @@ function SummaryPage(props: StatsGamePdfSheetProps) {
               badge={`${summary.offensive1v1Share}% Offensive 1v1`}
               note={perGameNote(summary.possessions, games)}
               segments={[
-                { label: "Offensive 1v1", value: summary.offensive1v1, tone: "blue" },
+                { label: "Offensive 1v1", value: summary.possessionsEndedIn1v1, tone: "blue" },
                 { label: "Other possessions", value: summary.otherPossessions, tone: "grey" },
               ]}
             />
