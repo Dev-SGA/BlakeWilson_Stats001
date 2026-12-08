@@ -592,7 +592,37 @@
         "videoLink": ""
       },
       "event": "Fest",
-      "minutes": 28
+      "minutes": 28,
+      "videos": [
+        {
+          "label": "Get Away from Opposition Progressive",
+          "url": "https://drive.google.com/file/d/1SFzcwr89gpj01kZ1cm51xlDCDKpCs58i/view?usp=drive_link"
+        },
+        {
+          "label": "Get Away from Opposition Neutral",
+          "url": "https://drive.google.com/file/d/1E178cv1NtxnX7ajyw4OfC_gMybivMf3n/view?usp=drive_link"
+        },
+        {
+          "label": "Dribble Opponent Progressive",
+          "url": "https://drive.google.com/file/d/1ZNZtZVmuqF5EimdEOIV8iHy1zexRJoHT/view?usp=drive_link"
+        },
+        {
+          "label": "Dribble Opponent Lost",
+          "url": "https://drive.google.com/file/d/1urQ_-DnYETCNByW2NOt-M6DkrQgqWe4b/view?usp=drive_link"
+        },
+        {
+          "label": "Defensive 1v1 Won",
+          "url": "https://drive.google.com/file/d/1EhqCFpsa1xsyS2FDbSYtNMjCyHXhlHr3/view?usp=drive_link"
+        },
+        {
+          "label": "Defensive 1v1 Neutral",
+          "url": "https://drive.google.com/file/d/1neucHuAKq0VWV5zYNoQuj888g7eF1Du_/view?usp=drive_link"
+        },
+        {
+          "label": "Defensive 1v1 Lost",
+          "url": "https://drive.google.com/file/d/11Srf7GSawWmdRyLCHBxd5Ud1P7WUGXOK/view?usp=drive_link"
+        }
+      ]
     },
     {
       "id": "toronto-fc",
