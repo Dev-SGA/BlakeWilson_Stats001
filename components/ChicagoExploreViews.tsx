@@ -18,6 +18,9 @@ const GET_AWAY_HINT = (
       cross or shot.
     </p>
     <p>
+      <strong>Neutral:</strong> he neither advanced the possession nor lost it.
+    </p>
+    <p>
       <strong>Lost:</strong> he can&apos;t get out of the opponent&apos;s pressure, or the next action is a loss of possession.
     </p>
   </>
