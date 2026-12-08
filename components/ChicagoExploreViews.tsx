@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import { CountLine } from "@/components/CountLine";
+import { InfoTip } from "@/components/InfoTip";
 import {
   clipRef,
   formatCount,
@@ -8,6 +10,18 @@ import {
   type MatchSummary,
   type PlayBreakdown,
 } from "@/lib/stats";
+
+const GET_AWAY_HINT = (
+  <>
+    <p>
+      <strong>Progressive:</strong> the athlete gets out of the opponent&apos;s pressure and creates a progressive play — via a pass,
+      cross or shot.
+    </p>
+    <p>
+      <strong>Lost:</strong> he can&apos;t get out of the opponent&apos;s pressure, or the next action is a loss of possession.
+    </p>
+  </>
+);
 
 type Tone = "positive" | "negative" | "accent" | "recover" | "warn" | "muted";
 
@@ -162,18 +176,13 @@ function RateFigure({
   rate: number;
   tone: Tone;
   caption?: string;
-  hint?: string;
+  hint?: ReactNode;
 }) {
   return (
     <div className={`stats-figure stats-figure--rate stats-figure--${tone}`}>
       <span className="stats-figure__label">
         {label}
-        {hint ? (
-          <span className="info-tip" tabIndex={0} role="note" aria-label={hint}>
-            <span className="info-tip__icon" aria-hidden="true">i</span>
-            <span className="info-tip__bubble" role="tooltip">{hint}</span>
-          </span>
-        ) : null}
+        {hint ? <InfoTip>{hint}</InfoTip> : null}
       </span>
       <div className="stats-figure__rate">
         <RateRing value={rate} tone={tone} />
@@ -231,10 +240,12 @@ export function OutcomeMeter({
   compact = false,
   clip,
   shareOf,
+  hint,
 }: {
   title: string;
   total: number;
   totalLabel?: string;
+  hint?: ReactNode;
   segments: TriSegment[];
   games?: number;
   unit?: string;
@@ -250,6 +261,7 @@ export function OutcomeMeter({
     <div className={`metric-card outcome-card${compact ? " metric-card--sub" : ""}`}>
       <h3 className="metric-card__title">
         {title}
+        {hint ? <InfoTip>{hint}</InfoTip> : null}
         <ClipIcon clip={clip} />
       </h3>
       <div className="outcome-card__head">
@@ -345,7 +357,7 @@ function StatsPercentTopic({
   rateLabel: string;
   rateTone: Tone;
   rateCaption: string;
-  rateHint?: string;
+  rateHint?: ReactNode;
 }) {
   return (
     <section className="stats-topic">
@@ -449,6 +461,7 @@ export function FacingBoard({
               unit="plays"
               compact
               shareOf={{ total: facing.total, label: "Facing 1v1" }}
+              hint={move.id === "get-away" ? GET_AWAY_HINT : undefined}
             />
           ))}
         </div>

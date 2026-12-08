@@ -587,7 +587,8 @@
         "videoLink": ""
       },
       "heatmap": {
-        "firstHalf": [
+        "firstHalf": [],
+        "secondHalf": [
           {
             "x": 74.79,
             "y": 75.41
@@ -637,7 +638,6 @@
             "y": 45.15
           }
         ],
-        "secondHalf": [],
         "videoLink": ""
       },
       "event": "Fest",
@@ -731,7 +731,8 @@
         "videoLink": ""
       },
       "heatmap": {
-        "firstHalf": [
+        "firstHalf": [],
+        "secondHalf": [
           {
             "x": 41.71,
             "y": 73.91
@@ -805,7 +806,6 @@
             "y": 12.24
           }
         ],
-        "secondHalf": [],
         "videoLink": ""
       },
       "event": "Fest",
