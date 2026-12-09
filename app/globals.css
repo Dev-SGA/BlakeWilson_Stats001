@@ -3364,3 +3364,60 @@ body::before {
 .info-tip__bubble strong {
   color: var(--tone-accent);
 }
+
+/* ---------- Fest tab ---------- */
+
+.match-nav__pill--fest {
+  border-color: color-mix(in srgb, #e0a82e 45%, transparent);
+  color: #e8b23a;
+}
+
+.match-nav__pill--fest.is-active {
+  background: linear-gradient(135deg, #e0a82e, #c4881a);
+  border-color: #e0a82e;
+  color: #1a1204;
+}
+
+.fest-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #e0a82e 40%, transparent);
+  background:
+    radial-gradient(120% 180% at 0% 0%, color-mix(in srgb, #e0a82e 14%, transparent), transparent 55%),
+    color-mix(in srgb, var(--sga-white) 3%, transparent);
+}
+
+.fest-banner__label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e8b23a;
+}
+
+.fest-banner__logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.fest-banner__team {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.fest-banner__team .club-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}

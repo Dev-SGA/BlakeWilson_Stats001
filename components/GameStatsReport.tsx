@@ -163,19 +163,24 @@ function buildTopics(match: MatchStats): Topic[] {
 
 export function GameStatsReport({ report }: GameStatsReportProps) {
   const { player, meta, matches } = report;
-  const [tab, setTab] = useState<"match" | "season" | "progress">("match");
+  const [tab, setTab] = useState<"match" | "season" | "fest" | "progress">("match");
   const [seasonMode, setSeasonMode] = useState<SeasonMode>("total");
   const season = useMemo(() => {
     const base = seasonMatch(matches);
     return seasonMode === "perGame" ? perGameMatch(base) : { ...base, games: undefined };
   }, [matches, seasonMode]);
+  const festMatches = useMemo(() => matches.filter((item) => item.event === "Fest"), [matches]);
+  const fest = useMemo(() => {
+    if (festMatches.length === 0) return null;
+    return { ...seasonMatch(festMatches), id: "fest", label: "Fest", shortLabel: "Fest", games: undefined };
+  }, [festMatches]);
   const initialMatchId = matches.find((match) => match.kind === "session")?.id ?? matches[0]?.id ?? "";
   const [matchId, setMatchId] = useState(initialMatchId);
   const match = matches.find((item) => item.id === matchId) ?? matches[0];
   const [projected, setProjected] = useState(false);
   useEffect(() => setProjected(false), [match.id]);
   const displayMatch = match.minutes && projected ? projectedMatch(match) : match;
-  const activeStats = tab === "season" ? season : displayMatch;
+  const activeStats = tab === "season" ? season : tab === "fest" && fest ? fest : displayMatch;
   const exportStats: GameStats = useMemo(() => toGameStats(report, activeStats), [report, activeStats]);
   const topics = useMemo(() => buildTopics(activeStats), [activeStats]);
 
@@ -199,7 +204,7 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={activeStats.logo} alt="" className="club-logo club-logo--meta" />
               ) : null}
-              {tab === "progress" ? "Progress across matches" : tab === "season" ? "Season totals" : match.label}
+              {tab === "progress" ? "Progress across matches" : tab === "season" ? "Season totals" : tab === "fest" ? `Fest · ${festMatches.length} matches` : match.label}
             </p>
           </div>
         </header>
@@ -216,6 +221,7 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
                   [
                     { id: "match", label: "Match" },
                     { id: "season", label: "Season" },
+                    { id: "fest", label: "Fest" },
                     { id: "progress", label: "Progress" },
                   ] as const
                 ).map((item) => (
@@ -224,7 +230,7 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
                     type="button"
                     role="tab"
                     aria-selected={tab === item.id}
-                    className={`match-nav__pill${tab === item.id ? " is-active" : ""}`}
+                    className={`match-nav__pill${tab === item.id ? " is-active" : ""}${item.id === "fest" ? " match-nav__pill--fest" : ""}`}
                     onClick={() => setTab(item.id)}
                   >
                     {item.label}
@@ -233,6 +239,22 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
               </div>
               {tab === "progress" ? (
                 <ProgressView matches={matches} />
+              ) : tab === "fest" && fest ? (
+                <>
+                  <div className="fest-banner">
+                    <span className="fest-banner__label">Fest · {festMatches.length} matches combined</span>
+                    <span className="fest-banner__logos">
+                      {festMatches.map((item) => (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <span key={item.id} className="fest-banner__team">
+                          {item.logo ? <img src={item.logo} alt="" className="club-logo" /> : null}
+                          {item.shortLabel}
+                        </span>
+                      ))}
+                    </span>
+                  </div>
+                  <TopicsBoard topics={topics} minutes={undefined} projected={false} onProjectedChange={setProjected} heading="Fest breakdown" />
+                </>
               ) : tab === "season" ? (
                 <>
                   <div className="match-nav match-nav--season">
