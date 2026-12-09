@@ -848,6 +848,69 @@
         }
       ],
       "minutes": 45
+    },
+    {
+      "id": "austin-fc",
+      "kind": "session",
+      "label": "vs Austin FC",
+      "shortLabel": "Austin FC",
+      "logo": "/clubs/austin-fc.png",
+      "minutes": 65,
+      "possessions": {
+        "total": 29,
+        "videoLink": ""
+      },
+      "offensive1v1": {
+        "total": 17,
+        "progressivePlays": 4,
+        "lostPlays": 7,
+        "neutralPlays": 6,
+        "videoLink": ""
+      },
+      "defensive1v1": {
+        "total": 6,
+        "won": 1,
+        "lost": 1,
+        "neutral": 4,
+        "videoLink": ""
+      },
+      "facing1v1": {
+        "total": 17,
+        "progressivePlays": 4,
+        "lostPlays": 7,
+        "neutralPlays": 6,
+        "classes": [
+          {
+            "id": "get-away",
+            "label": "Get Away from Opposition",
+            "total": 10,
+            "progressivePlays": 3,
+            "lostPlays": 2,
+            "neutralPlays": 5
+          },
+          {
+            "id": "dribble",
+            "label": "Dribble Opponent",
+            "total": 7,
+            "progressivePlays": 1,
+            "lostPlays": 5,
+            "neutralPlays": 1
+          }
+        ],
+        "videoLink": ""
+      },
+      "back1v1": {
+        "total": 0,
+        "progressivePlays": 0,
+        "lostPlays": 0,
+        "neutralPlays": 0,
+        "videoLink": ""
+      },
+      "heatmap": {
+        "firstHalf": [],
+        "secondHalf": [],
+        "videoLink": ""
+      }
     }
   ]
 }
