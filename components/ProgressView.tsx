@@ -176,8 +176,8 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
             </linearGradient>
           ))}
           <linearGradient id={`${uid}-event`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#e0a82e" stopOpacity={0.1} />
-            <stop offset="100%" stopColor="#e0a82e" stopOpacity={0.02} />
+            <stop offset="0%" stopColor="#9fdcff" stopOpacity={0.1} />
+            <stop offset="100%" stopColor="#9fdcff" stopOpacity={0.02} />
           </linearGradient>
           <linearGradient id={`${uid}-band`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#ffffff" stopOpacity={0} />
@@ -191,8 +191,8 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
           return (
             <g key={`${span.event}-${span.from}`} pointerEvents="none">
               <rect x={x1} y={margin.top - 14} width={x2 - x1} height={innerH + 14 + 58} rx={10} fill={`url(#${uid}-event)`} />
-              <rect x={x1} y={margin.top - 14} width={x2 - x1} height={1.5} fill="#e0a82e" opacity={0.55} />
-              <text x={(x1 + x2) / 2} y={margin.top - 3} textAnchor="middle" className="prog-event" fill="#e0a82e">
+              <rect x={x1} y={margin.top - 14} width={x2 - x1} height={1.5} fill="#9fdcff" opacity={0.55} />
+              <text x={(x1 + x2) / 2} y={margin.top - 3} textAnchor="middle" className="prog-event" fill="#9fdcff">
                 {span.event}
               </text>
             </g>
@@ -381,7 +381,7 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
                   y={baseY + 15}
                   textAnchor="middle"
                   className="prog-minutes"
-                  fill="#e0a82e"
+                  fill="#9fdcff"
                   opacity={hover == null || active ? 1 : 0.5}
                 >
                   *

@@ -21,6 +21,7 @@
   --tone-pass-lost: #e0a82e;
   --tone-burnt-yellow: #e0a82e;
   --tone-burnt-yellow-deep: #a97412;
+  --tone-fest: #9fdcff;
 
   --bg: var(--sga-navy);
   --bg-deep: color-mix(in srgb, var(--sga-navy) 72%, #000000);
@@ -3368,14 +3369,14 @@ body::before {
 /* ---------- Fest tab ---------- */
 
 .match-nav__pill--fest {
-  border-color: color-mix(in srgb, #e0a82e 45%, transparent);
-  color: #e8b23a;
+  border-color: color-mix(in srgb, var(--tone-fest) 45%, transparent);
+  color: var(--tone-fest);
 }
 
 .match-nav__pill--fest.is-active {
-  background: linear-gradient(135deg, #e0a82e, #c4881a);
-  border-color: #e0a82e;
-  color: #1a1204;
+  background: linear-gradient(135deg, #bfe8ff, #7cc8f2);
+  border-color: var(--tone-fest);
+  color: #062033;
 }
 
 .fest-banner {
@@ -3387,9 +3388,9 @@ body::before {
   margin-bottom: 14px;
   padding: 12px 16px;
   border-radius: 14px;
-  border: 1px solid color-mix(in srgb, #e0a82e 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone-fest) 40%, transparent);
   background:
-    radial-gradient(120% 180% at 0% 0%, color-mix(in srgb, #e0a82e 14%, transparent), transparent 55%),
+    radial-gradient(120% 180% at 0% 0%, color-mix(in srgb, var(--tone-fest) 14%, transparent), transparent 55%),
     color-mix(in srgb, var(--sga-white) 3%, transparent);
 }
 
@@ -3398,7 +3399,7 @@ body::before {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #e8b23a;
+  color: var(--tone-fest);
 }
 
 .fest-banner__logos {
@@ -3420,4 +3421,113 @@ body::before {
   width: 20px;
   height: 20px;
   object-fit: contain;
+}
+
+.fest-banner {
+  margin-bottom: 0;
+}
+
+.fest-banner__minutes {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+/* ---------- Fest group in the match switcher (as in the Maddox report) ---------- */
+
+.match-nav__event {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 2px 2px 4px;
+  border: 1px solid rgba(159, 220, 255, 0.55);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(159, 220, 255, 0.16), rgba(159, 220, 255, 0.05));
+  box-shadow: 0 0 14px rgba(159, 220, 255, 0.18), inset 0 0 0 1px rgba(159, 220, 255, 0.08);
+}
+
+.match-nav__event-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #bfe8ff, #7cc8f2);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #062033;
+}
+
+.match-nav__event-tag::before {
+  content: "★";
+  font-size: 9px;
+  letter-spacing: 0;
+}
+
+.match-nav__event .match-nav__pill:not(.is-active):hover {
+  background: rgba(159, 220, 255, 0.12);
+}
+
+/* ---------- Match switcher: one scrollable row (Fest group included) ---------- */
+
+.match-nav__session {
+  flex: 1 1 auto;
+}
+
+.match-nav__session .match-nav__pills {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  --fade-start: 0px;
+  --fade-end: 0px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+}
+
+.match-nav__session .match-nav__pills::-webkit-scrollbar {
+  display: none;
+}
+
+.match-nav__session .match-nav__pills.can-back {
+  --fade-start: 28px;
+}
+
+.match-nav__session .match-nav__pills.can-forward {
+  --fade-end: 28px;
+}
+
+.match-nav__session .match-nav__pill,
+.match-nav__session .match-nav__event,
+.match-nav__session .match-nav__event-tag {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.match-nav__session .match-nav__event {
+  flex-wrap: nowrap;
+}
+
+.match-nav__session .match-nav__arrow {
+  flex: 0 0 auto;
+}
+
+.view-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.match-nav {
+  min-width: 0;
+}
+
+.progress__note-star {
+  color: var(--tone-fest);
+  font-weight: 800;
 }
